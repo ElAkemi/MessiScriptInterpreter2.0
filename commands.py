@@ -1,40 +1,115 @@
-# List of available MessiScript commands.
+# List of available MessiScript 2.0 commands.
+
+
+# ==========================
+# Programa
+# ==========================
 
 PROGRAM_START = "la agarra messi"
 PROGRAM_END = "¡gol!"
 
-ASSIGN_VALUE = "va messi"
-ASSIGN_ZERO = "encara messi"
-ASSIGN_ZERO_ALT = "ankara messi"
 
-MOVE_POINTER_RIGHT = "la mueve messi por la derecha"
-MOVE_POINTER_LEFT = "la mueve messi por la izquierda"
 
-PRINT_POSITION_CHAR = "la pisa messi"
-PRINT_POSITION_INT = "juega messi"
-INPUT_TO_POSITION_CHAR = "gambetea messi"
-INPUT_TO_POSITION_INT = "siempre messi"
+# ==========================
+# Variables
+# ==========================
 
-LOOP_START = "sigue messi"
-LOOP_END = "vuelve messi"
+CREATE_VARIABLE = "crea messi"
 
-COPY = "corre messi"
-PASTE = "amaga messi"
+
+
+# ==========================
+# Operaciones matemáticas
+# ==========================
+
+ADD = "suma messi"
+SUBTRACT = "resta messi"
+MULTIPLY = "chuta messi"
+DIVIDE = "pase messi"
+
+
+
+# ==========================
+# Entrada y salida
+# ==========================
+
+PRINT = "juega messi"
+INPUT = "pregunta messi"
+
+
+
+# ==========================
+# Condicionales
+# ==========================
+
+IF_START = "si messi"
+ELSE_IF = "pero si messi"
+ELSE = "pero messi"
+IF_END = "fin si messi"
+
+
+
+# ==========================
+# Ciclos
+# ==========================
+
+WHILE_START = "mientras messi"
+WHILE_END = "fin mientras messi"
+
+
+
+# ==========================
+# Funciones
+# ==========================
+
+CREATE_FUNCTION = "crea jugada messi"
+CALL_FUNCTION = "ejecuta jugada messi"
+END_FUNCTION = "termina jugada messi"
+
+
+
+# ==========================
+# Lista de comandos válidos
+# ==========================
 
 COMMAND_NAMES = [
-    ASSIGN_VALUE,
-    MOVE_POINTER_RIGHT,
-    MOVE_POINTER_LEFT,
-    PRINT_POSITION_CHAR,
-    PRINT_POSITION_INT,
-    INPUT_TO_POSITION_CHAR,
-    INPUT_TO_POSITION_INT,
-    ASSIGN_ZERO,
-    ASSIGN_ZERO_ALT,
-    PROGRAM_END,
+
+    # Programa
     PROGRAM_START,
-    LOOP_START,
-    LOOP_END,
-    COPY,
-    PASTE,
+    PROGRAM_END,
+
+
+    # Variables
+    CREATE_VARIABLE,
+
+
+    # Matemática
+    ADD,
+    SUBTRACT,
+    MULTIPLY,
+    DIVIDE,
+
+
+    # Entrada / salida
+    PRINT,
+    INPUT,
+
+
+    # Condicionales
+    IF_START,
+    ELSE_IF,
+    ELSE,
+    IF_END,
+
+
+    # Ciclos
+    WHILE_START,
+    WHILE_END,
+
+
+    # Funciones
+    CREATE_FUNCTION,
+    CALL_FUNCTION,
+    END_FUNCTION,
+
 ]

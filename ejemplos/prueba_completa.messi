@@ -1,0 +1,69 @@
+la agarra messi
+
+crea messi goles = 10
+
+crea messi copia = goles
+
+juega messi goles
+
+juega messi copia
+
+suma messi goles 5
+
+juega messi goles
+
+resta messi goles 3
+
+juega messi goles
+
+chuta messi goles 2
+
+juega messi goles
+
+pase messi goles 4
+
+juega messi goles
+
+si messi goles > 5
+
+juega messi goles
+
+fin si messi
+
+si messi goles > 100
+
+crea messi resultado = 1
+
+pero si messi goles > 10
+
+crea messi resultado = 2
+
+pero messi
+
+crea messi resultado = 3
+
+fin si messi
+
+juega messi resultado
+
+crea messi contador = 0
+
+mientras messi contador < 5
+
+juega messi contador
+
+suma messi contador 1
+
+fin mientras messi
+
+crea messi final = contador
+
+juega messi final
+
+crea messi edad = 0
+
+pregunta messi edad
+
+juega messi edad
+
+¡gol!
