@@ -1,4 +1,6 @@
-# List of available MessiScript 2.0 commands.
+# =====================================================
+# MessiScript 2.1 - Lista de comandos del lenguaje
+# =====================================================
 
 
 # ==========================
@@ -19,6 +21,16 @@ CREATE_VARIABLE = "crea messi"
 
 
 # ==========================
+# Listas
+# ==========================
+
+CREATE_LIST = "crea lista messi"
+ADD_LIST = "mete messi"
+PRINT_LIST = "muestra messi"
+
+
+
+# ==========================
 # Operaciones matemáticas
 # ==========================
 
@@ -30,7 +42,7 @@ DIVIDE = "pase messi"
 
 
 # ==========================
-# Entrada y salida
+# Entrada / Salida
 # ==========================
 
 PRINT = "juega messi"
@@ -50,11 +62,20 @@ IF_END = "fin si messi"
 
 
 # ==========================
-# Ciclos
+# Ciclo WHILE
 # ==========================
 
 WHILE_START = "mientras messi"
 WHILE_END = "fin mientras messi"
+
+
+
+# ==========================
+# Ciclo FOR
+# ==========================
+
+FOR_START = "para messi"
+FOR_END = "fin para messi"
 
 
 
@@ -69,8 +90,25 @@ END_FUNCTION = "termina jugada messi"
 
 
 # ==========================
-# Lista de comandos válidos
+# Retorno de funciones
 # ==========================
+
+RETURN = "devuelve messi"
+
+
+
+# ==========================
+# Control de flujo
+# ==========================
+
+BREAK = "rompe messi"
+CONTINUE = "sigue messi"
+
+
+
+# =====================================================
+# Comandos reconocidos por el Lexer
+# =====================================================
 
 COMMAND_NAMES = [
 
@@ -81,6 +119,12 @@ COMMAND_NAMES = [
 
     # Variables
     CREATE_VARIABLE,
+
+
+    # Listas
+    CREATE_LIST,
+    ADD_LIST,
+    PRINT_LIST,
 
 
     # Matemática
@@ -102,14 +146,28 @@ COMMAND_NAMES = [
     IF_END,
 
 
-    # Ciclos
+    # While
     WHILE_START,
     WHILE_END,
+
+
+    # For
+    FOR_START,
+    FOR_END,
 
 
     # Funciones
     CREATE_FUNCTION,
     CALL_FUNCTION,
     END_FUNCTION,
+
+
+    # Return
+    RETURN,
+
+
+    # Control
+    BREAK,
+    CONTINUE
 
 ]

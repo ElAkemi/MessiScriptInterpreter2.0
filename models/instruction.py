@@ -9,49 +9,134 @@ class Instruction:
         else_body=None
     ):
 
-        # Nombre de la instrucción
+        # ==================================
+        # Tipo de instrucción
+        #
+        # CREATE
+        # ADD
+        # IF
+        # WHILE
+        # FOR
+        # FUNCTION
+        # CALL
+        # RETURN
+        # ==================================
+
         self.command = command
 
 
-        # Argumentos
+
+        # ==================================
+        # Argumentos principales
+        #
         # Ej:
-        # ADD -> ["goles", 5]
-        # IF -> ["goles", ">", 10]
+        #
+        # CREATE:
+        # ["goles", 10]
+        #
+        # IF:
+        # ["goles", ">", 5]
+        #
+        # CALL:
+        # ["sumar", 10]
+        #
+        # FOR:
+        # ["i", 0, 10]
+        # ==================================
+
         self.args = args if args else []
 
 
 
-        # Bloque principal
-        # IF verdadero
+        # ==================================
+        # Bloque de instrucciones
+        #
+        # IF
         # WHILE
-        # Funciones
+        # FOR
+        # FUNCTION
+        # ==================================
+
         self.body = body if body else []
 
 
 
-        # Lista de ELSE IF
+        # ==================================
+        # ELSE IF
         #
-        # Cada elemento:
-        #
-        # {
-        #   "condition": ["goles", "==", 10],
-        #   "body": [...]
-        # }
-        #
+        # [
+        #   {
+        #       "condition": [...],
+        #       "body": [...]
+        #   }
+        # ]
+        # ==================================
 
         self.else_if = []
 
 
 
-        # Bloque ELSE final
+        # ==================================
+        # ELSE
+        # ==================================
 
         self.else_body = else_body if else_body else []
 
 
 
+        # ==================================
+        # Parámetros de funciones
+        #
+        # Ej:
+        #
+        # crea jugada messi sumar numero
+        #
+        # parameters:
+        # ["numero"]
+        #
+        # ==================================
+
+        self.parameters = []
 
 
-    def add_instruction(self, instruction):
+
+        # ==================================
+        # Valor retornado
+        #
+        # RETURN
+        #
+        # ==================================
+
+        self.return_value = None
+
+
+
+        # ==================================
+        # Información extra
+        #
+        # Para:
+        #
+        # Variables
+        # Listas
+        # Funciones
+        # For
+        #
+        # ==================================
+
+        self.metadata = {}
+
+
+
+
+
+    # ==================================
+    # Agregar instrucción al cuerpo
+    # ==================================
+
+    def add_instruction(
+        self,
+        instruction
+    ):
 
         self.body.append(
             instruction
@@ -60,6 +145,10 @@ class Instruction:
 
 
 
+
+    # ==================================
+    # Agregar ELSE IF
+    # ==================================
 
     def add_else_if(
         self,
@@ -78,6 +167,10 @@ class Instruction:
 
 
 
+    # ==================================
+    # Agregar ELSE
+    # ==================================
+
     def add_else_instruction(
         self,
         instruction
@@ -90,6 +183,81 @@ class Instruction:
 
 
 
+
+    # ==================================
+    # Parámetros función
+    # ==================================
+
+    def add_parameter(
+        self,
+        parameter
+    ):
+
+        self.parameters.append(
+            parameter
+        )
+
+
+
+
+
+    # ==================================
+    # Metadata
+    # ==================================
+
+    def set_metadata(
+        self,
+        key,
+        value
+    ):
+
+        self.metadata[key] = value
+
+
+
+
+
+    def get_metadata(
+        self,
+        key
+    ):
+
+        return self.metadata.get(
+            key
+        )
+
+
+
+
+
+    # ==================================
+    # Retorno
+    # ==================================
+
+    def set_return(
+        self,
+        value
+    ):
+
+        self.return_value = value
+
+
+
+
+
+    def get_return(
+        self
+    ):
+
+        return self.return_value
+
+
+
+
+
+    # ==================================
+    # Representación
+    # ==================================
 
     def __repr__(self):
 
@@ -119,6 +287,30 @@ class Instruction:
 
             result += (
                 f" ELSE={self.else_body}"
+            )
+
+
+
+        if self.parameters:
+
+            result += (
+                f" PARAMS={self.parameters}"
+            )
+
+
+
+        if self.return_value is not None:
+
+            result += (
+                f" RETURN={self.return_value}"
+            )
+
+
+
+        if self.metadata:
+
+            result += (
+                f" META={self.metadata}"
             )
 
 

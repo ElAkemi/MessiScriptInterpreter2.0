@@ -3,16 +3,46 @@ from commands import *
 from words import *
 
 
+# ==================================
+# Valores MessiScript
+# ==================================
+
 def parse_messi_value(value):
 
+    value = value.strip()
+
+
+    # Strings
+    if (
+        value.startswith('"')
+        and value.endswith('"')
+    ):
+        return value[1:-1]
+
+
+
     try:
+
         return int(value)
 
     except:
+
         pass
 
 
+
+    try:
+
+        return float(value)
+
+    except:
+
+        pass
+
+
+
     result = 0
+
 
     words = value.lower().split()
 
@@ -20,39 +50,63 @@ def parse_messi_value(value):
     for word in words:
 
         if word in NOUNS:
+
             result += 1
 
+
         elif word in ADJECTIVES:
+
             result *= 2
 
+
         elif word == CHANGE_SIGN:
+
             result *= -1
+
 
 
     return result
 
 
 
+
+
+# ==================================
+# Condiciones
+# ==================================
+
 def parse_condition(condition):
 
     parts = condition.split()
 
 
-    variable = parts[0]
+    if len(parts) < 3:
+
+        return []
+
+
+
+    left = parts[0]
+
     operator = parts[1]
 
-    value = parts[2]
+    right = parts[2]
 
 
-    try:
-        value = int(value)
 
-    except:
-        pass
+    if right.isidentifier():
+
+        value = right
+
+    else:
+
+        value = parse_messi_value(
+            right
+        )
 
 
     return [
-        variable,
+        left,
         operator,
         value
     ]
@@ -61,6 +115,11 @@ def parse_condition(condition):
 
 
 
+
+# ==================================
+# Parser
+# ==================================
+
 def parse(tokens):
 
     instructions = []
@@ -68,37 +127,230 @@ def parse(tokens):
     i = 0
 
 
+
     while i < len(tokens):
+
 
         token = tokens[i].strip()
 
 
+
         if not token:
+
             i += 1
             continue
 
 
 
-        # =========================
-        # INICIO / FIN PROGRAMA
-        # =========================
+
+
+        # ==========================
+        # Programa
+        # ==========================
 
         if token.startswith(PROGRAM_START):
+
             i += 1
             continue
+
 
 
         if token.startswith(PROGRAM_END):
+
             break
 
 
 
 
-        # =========================
-        # CREAR VARIABLE
-        # =========================
 
-        if token.startswith(CREATE_VARIABLE):
+
+
+        # ==========================
+        # FUNCIONES
+        # ==========================
+
+        if token.startswith(CREATE_FUNCTION):
+
+
+            name = token.replace(
+                CREATE_FUNCTION,
+                ""
+            ).strip()
+
+
+
+            body = []
+
+
+            i += 1
+
+
+
+            while i < len(tokens):
+
+
+                current = tokens[i].strip()
+
+
+
+                if current.startswith(
+                    END_FUNCTION
+                ):
+
+                    break
+
+
+
+                parsed = parse(
+                    [current]
+                )
+
+
+                body.extend(
+                    parsed
+                )
+
+
+
+                i += 1
+
+
+
+
+
+            function = Instruction(
+                "FUNCTION",
+                [name],
+                body
+            )
+
+
+            function.set_metadata(
+                "type",
+                "function"
+            )
+
+
+
+            instructions.append(
+                function
+            )
+
+
+
+
+
+
+
+
+
+        # ==========================
+        # LLAMAR FUNCION
+        # ==========================
+
+        elif token.startswith(
+            CALL_FUNCTION
+        ):
+
+
+            name = token.replace(
+                CALL_FUNCTION,
+                ""
+            ).strip()
+
+
+
+            instructions.append(
+                Instruction(
+                    "CALL",
+                    [name]
+                )
+            )
+
+
+
+
+
+
+
+
+        # ==========================
+        # RETURN
+        # ==========================
+
+        elif token.startswith(RETURN):
+
+
+            value = token.replace(
+                RETURN,
+                ""
+            ).strip()
+
+
+
+            instructions.append(
+                Instruction(
+                    "RETURN",
+                    [
+                        value
+                    ]
+                )
+            )
+
+
+
+
+
+
+
+
+
+        # ==========================
+        # BREAK
+        # ==========================
+
+        elif token.startswith(BREAK):
+
+
+            instructions.append(
+                Instruction(
+                    "BREAK"
+                )
+            )
+
+
+
+
+
+
+        # ==========================
+        # CONTINUE
+        # ==========================
+
+        elif token.startswith(CONTINUE):
+
+
+            instructions.append(
+                Instruction(
+                    "CONTINUE"
+                )
+            )
+
+
+
+
+
+
+
+
+
+        # ==========================
+        # VARIABLES
+        # ==========================
+
+        elif token.startswith(
+            CREATE_VARIABLE
+        ):
 
 
             data = token.replace(
@@ -107,36 +359,46 @@ def parse(tokens):
             ).strip()
 
 
-            parts = data.split("=")
+
+            name, value = data.split(
+                "=",
+                1
+            )
 
 
-            name = parts[0].strip()
 
-            value_text = parts[1].strip()
+            name = name.strip()
+
+            value = value.strip()
 
 
 
-            if value_text.isidentifier():
+            if value.isidentifier():
+
 
                 instructions.append(
                     Instruction(
                         "CREATE_COPY",
                         [
                             name,
-                            value_text
+                            value
                         ]
                     )
                 )
 
 
+
             else:
+
 
                 instructions.append(
                     Instruction(
                         "CREATE",
                         [
                             name,
-                            parse_messi_value(value_text)
+                            parse_messi_value(
+                                value
+                            )
                         ]
                     )
                 )
@@ -146,85 +408,84 @@ def parse(tokens):
 
 
 
-        # =========================
+
+
+
+        # ==========================
         # OPERACIONES
-        # =========================
+        # ==========================
 
         elif token.startswith(ADD):
 
-            data = token.replace(
+            args = token.replace(
                 ADD,
                 ""
             ).strip().split()
 
 
+
             instructions.append(
                 Instruction(
                     "ADD",
-                    [
-                        data[0],
-                        data[1]
-                    ]
+                    args[:2]
                 )
             )
+
 
 
 
         elif token.startswith(SUBTRACT):
 
-            data = token.replace(
+            args = token.replace(
                 SUBTRACT,
                 ""
             ).strip().split()
 
 
+
             instructions.append(
                 Instruction(
                     "SUBTRACT",
-                    [
-                        data[0],
-                        data[1]
-                    ]
+                    args[:2]
                 )
             )
+
 
 
 
         elif token.startswith(MULTIPLY):
 
-            data = token.replace(
+            args = token.replace(
                 MULTIPLY,
                 ""
             ).strip().split()
 
 
+
             instructions.append(
                 Instruction(
                     "MULTIPLY",
-                    [
-                        data[0],
-                        data[1]
-                    ]
+                    args[:2]
                 )
             )
+
+
 
 
 
         elif token.startswith(DIVIDE):
 
-            data = token.replace(
+            args = token.replace(
                 DIVIDE,
                 ""
             ).strip().split()
 
 
+
             instructions.append(
                 Instruction(
                     "DIVIDE",
-                    [
-                        data[0],
-                        data[1]
-                    ]
+                    args[:2]
                 )
             )
 
@@ -233,11 +494,15 @@ def parse(tokens):
 
 
 
-        # =========================
-        # PRINT
-        # =========================
+
+
+
+        # ==========================
+        # PRINT / INPUT
+        # ==========================
 
         elif token.startswith(PRINT):
+
 
             instructions.append(
                 Instruction(
@@ -255,11 +520,8 @@ def parse(tokens):
 
 
 
-        # =========================
-        # INPUT
-        # =========================
-
         elif token.startswith(INPUT):
+
 
             instructions.append(
                 Instruction(
@@ -278,9 +540,12 @@ def parse(tokens):
 
 
 
-        # =========================
+
+
+
+        # ==========================
         # IF
-        # =========================
+        # ==========================
 
         elif token.startswith(IF_START):
 
@@ -295,13 +560,8 @@ def parse(tokens):
 
             instruction = Instruction(
                 "IF",
-                condition,
-                []
+                condition
             )
-
-
-            instruction.else_if = []
-            instruction.else_body = []
 
 
             i += 1
@@ -310,23 +570,25 @@ def parse(tokens):
 
             while i < len(tokens):
 
+
                 current = tokens[i].strip()
 
 
-                if current.startswith(IF_END):
+
+                if (
+                    current.startswith(IF_END)
+                    or current.startswith(ELSE_IF)
+                    or current.startswith(ELSE)
+                ):
+
                     break
 
 
-                if current.startswith(ELSE_IF):
-                    break
 
-
-                if current.startswith(ELSE):
-                    break
-
-
-                instruction.body += parse(
-                    [current]
+                instruction.body.extend(
+                    parse(
+                        [current]
+                    )
                 )
 
 
@@ -336,14 +598,21 @@ def parse(tokens):
 
 
 
-            while i < len(tokens) and tokens[i].startswith(ELSE_IF):
+
+
+            while (
+                i < len(tokens)
+                and tokens[i].startswith(ELSE_IF)
+            ):
 
 
                 condition = parse_condition(
-                    tokens[i].replace(
+                    tokens[i]
+                    .replace(
                         ELSE_IF,
                         ""
-                    ).strip()
+                    )
+                    .strip()
                 )
 
 
@@ -356,23 +625,25 @@ def parse(tokens):
 
                 while i < len(tokens):
 
+
                     current = tokens[i].strip()
 
 
-                    if current.startswith(IF_END):
+
+                    if (
+                        current.startswith(IF_END)
+                        or current.startswith(ELSE_IF)
+                        or current.startswith(ELSE)
+                    ):
+
                         break
 
 
-                    if current.startswith(ELSE_IF):
-                        break
 
-
-                    if current.startswith(ELSE):
-                        break
-
-
-                    body += parse(
-                        [current]
+                    body.extend(
+                        parse(
+                            [current]
+                        )
                     )
 
 
@@ -380,37 +651,52 @@ def parse(tokens):
 
 
 
-                instruction.else_if.append(
-                    {
-                        "condition": condition,
-                        "body": body
-                    }
+                instruction.add_else_if(
+                    condition,
+                    body
                 )
 
 
 
 
 
-            if i < len(tokens) and tokens[i].startswith(ELSE):
+
+
+            if (
+                i < len(tokens)
+                and tokens[i].startswith(ELSE)
+            ):
+
 
                 i += 1
 
 
+
                 while i < len(tokens):
+
 
                     current = tokens[i].strip()
 
 
-                    if current.startswith(IF_END):
+
+                    if current.startswith(
+                        IF_END
+                    ):
+
                         break
 
 
-                    instruction.else_body += parse(
-                        [current]
+
+                    instruction.else_body.extend(
+                        parse(
+                            [current]
+                        )
                     )
 
 
                     i += 1
+
+
 
 
 
@@ -423,11 +709,16 @@ def parse(tokens):
 
 
 
-        # =========================
-        # WHILE
-        # =========================
 
-        elif token.startswith(WHILE_START):
+
+
+        # ==========================
+        # WHILE
+        # ==========================
+
+        elif token.startswith(
+            WHILE_START
+        ):
 
 
             condition = parse_condition(
@@ -447,19 +738,28 @@ def parse(tokens):
 
             while i < len(tokens):
 
+
                 current = tokens[i].strip()
 
 
-                if current.startswith(WHILE_END):
+
+                if current.startswith(
+                    WHILE_END
+                ):
+
                     break
 
 
-                body += parse(
-                    [current]
+
+                body.extend(
+                    parse(
+                        [current]
+                    )
                 )
 
 
                 i += 1
+
 
 
 
@@ -473,7 +773,11 @@ def parse(tokens):
 
 
 
+
+
+
         i += 1
+
 
 
 

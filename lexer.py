@@ -1,67 +1,191 @@
 from commands import COMMAND_NAMES
 
 
+
 def tokenize(code):
+
 
     tokens = []
 
 
-    # Convertir todo a minúsculas
+
+    # =========================
+    # Normalizar texto
+    # =========================
+
     code = code.lower()
 
 
-    # Separar instrucciones por línea y punto
-    code = code.replace(".", "\n")
 
-    commands = code.split("\n")
+    # Separar puntos como final
+    # de instrucción
 
-
-
-    for command in commands:
-
-        command = command.strip()
+    code = code.replace(
+        ".",
+        "\n"
+    )
 
 
-        # Ignorar espacios vacíos
-        if not command:
+
+    lines = code.split("\n")
+
+
+
+
+
+    # =========================
+    # Procesar líneas
+    # =========================
+
+    for line in lines:
+
+
+
+        line = line.strip()
+
+
+
+        if not line:
+
             continue
 
 
 
-        # Eliminar comentarios
-        if "#" in command:
-
-            command = command.split("#")[0].strip()
 
 
-        if not command:
+        # =========================
+        # Comentarios
+        # =========================
+
+        if "#" in line:
+
+
+            # No borrar comentarios
+            # dentro de strings
+
+            quote_count = line.count('"')
+
+
+            if quote_count % 2 == 0:
+
+                line = line.split(
+                    "#"
+                )[0].strip()
+
+
+
+        if not line:
+
             continue
 
 
 
 
-        # Verificar que sea un comando válido
-        valid_command = False
+
+
+        # =========================
+        # Normalizar espacios
+        # respetando strings
+        # =========================
+
+        parts = []
+
+        current = ""
+
+        inside_string = False
+
+
+
+        for char in line:
+
+
+            if char == '"':
+
+                inside_string = not inside_string
+
+
+                current += char
+
+
+            elif char == " " and not inside_string:
+
+
+                if current:
+
+                    parts.append(
+                        current
+                    )
+
+                    current = ""
+
+
+            else:
+
+                current += char
+
+
+
+
+
+        if current:
+
+            parts.append(
+                current
+            )
+
+
+
+        command = " ".join(
+            parts
+        )
+
+
+
+
+
+
+
+        # =========================
+        # Validar comando
+        # =========================
+
+        valid = False
+
 
 
         for name in COMMAND_NAMES:
 
-            if command.startswith(name):
 
-                valid_command = True
+            if command.startswith(
+                name
+            ):
+
+                valid = True
+
                 break
 
 
 
-        # Guardar comando
-        if valid_command:
 
-            tokens.append(command)
 
+        # Guardar token
+
+        if valid:
+
+            tokens.append(
+                command
+            )
 
         else:
 
-            tokens.append(command)
+            # Guardar igualmente
+            # para que parser pueda
+            # mostrar errores
+
+            tokens.append(
+                command
+            )
+
 
 
 

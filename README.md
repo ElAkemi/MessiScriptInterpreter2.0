@@ -1,67 +1,604 @@
 # MessiScript
-***MessiScript*** es un lenguaje de programación esotérico en el que cada código es una jugada de Messi. Está inspirado en Brainfuck y en Shakespeare Programming Language (SPL).
 
-## Elementos fundamentales
+***MessiScript*** es un lenguaje de programación esotérico inspirado en Brainfuck y Shakespeare Programming Language (SPL), donde cada instrucción representa una jugada de Messi.
 
-MessiScript usa una lista de números, una posición y un portapapeles.
+Este proyecto implementa un intérprete escrito en Python capaz de analizar y ejecutar programas escritos en MessiScript.
 
-- **Lista**: Es una lista de variables. La primera posición es la que más a la izquierda se encuentra, siendo las posiciones siguientes las ubicadas a su derecha. Se puede acceder a ellas cambiando la posición en uno. A cada una de las posiciones de la lista se le pueden asignar valores numéricos enteros. Comienzan todas en cero.
-- **Posición**: Indica la posición de la lista en la que el programa se encuentra.
-- **Portapapeles**: Es una variable en la que se puede copiar el valor de la posición actual de la lista, o viceversa.
+# MessiScriptInterpreter 2.0
 
-## Syntaxis
+Intérprete de MessiScript desarrollado en Python.
 
-La syntaxis de MessiScript es muy básica. Todo código se compone de comandos separados por puntos (.). El código se ejecuta de forma secuencial, y pueden haber bucles de comandos.
+La versión 2.0 amplía el lenguaje original agregando características de lenguajes de programación tradicionales:
 
-### Comandos
+- Variables.
+- Copia de variables.
+- Operaciones matemáticas.
+- Condiciones.
+- Ciclos.
+- Funciones.
+- Retornos.
+- Control de flujo.
+- Entrada de usuario.
+- Cadenas de texto.
 
-Existen 14 comandos, que se detallan a continuación:
+---
 
-- **la agarra messi**: Indica el comienzo del código.
-- **¡gol!**: Indica el final del código.
-- **va messi**: Asigna un valor a la posición actual de la lista. Es el único comando que además necesita que se le pase un parámetro. Es una oración que permite determinar el valor que se asignará.
-- **encara messi (o ankara messi)**: Asigna un cero a la posición actual de la lista.
-- **la mueve messi por la derecha**: Cambia la posición a la derecha.
-- **la mueve messi por la izquierda**: Cambia la posición a la izquierda.
-- **juega messi**: Muestra por pantalla el número de la posición actual de la lista.
-- **la pisa messi**: Muestra por pantalla el caracter correspondiente en UNICODE al número de la posición actual de la lista.
-- **siempre messi**: Toma un input numérico del usuario, y lo guarda en la posición actual de la lista. Si el input no es un número entero, se ignora.
-- **gambetea messi**: Toma un input del usuario, y guarda el número correspondiente en UNICODE al primer caracter que se ingresa.
-- **sigue messi**: Si la posición actual es cero, se saltea todos los comandos hasta encontrarse un "*vuelve messi*". Si no lo es, ejecuta los comandos hasta encontrarse con un comando "*vuelve messi*" y luego vuelve al comando. Una vez que vuelve, corrobora de vuelta el valor de la posición actual, y actúa de la misma forma.
-- **vuelve messi**: Indica el final de un bucle de comandos iniciado por un comando "*sigue messi*".
-- **corre messi**: Copia el contenido de la posición actual de la lista al portapapeles.
-- **amaga messi**: Copia el contenido del portapapeles a la posición actual de la lista.
+# Instalación
 
-### Asignación de valores
+Es necesario tener instalado Python.
 
-El comando "*va messi*" necesita que se le pase una oración para asignar valores a la posición actual de la lista. Las palabras de la oración cambian ese valor de la siguiente forma:
+Puedes descargarlo desde:
 
-- **Sustantivos**: Suman uno a la posición actual de la lista.
-- **Adjetivos**: Multiplican por dos a la posición actual de la lista.
-- **"fútbol"**: Cambia el signo de la posición actual de la lista.
+https://www.python.org/
 
-*NOTA*: Es destacable que si el valor que se quiere modificar es negativo, al usar un sustantivo, se le suma un uno de igual forma. Es decir, si se tiene "-27" y se usa un sustantivo, se pasa a "-26".
+Luego descarga el proyecto y abre una terminal dentro de la carpeta del intérprete.
 
-Los sustantivos y adjetivos que se tienen en cuenta están detallados en [*words.py*](https://github.com/Erawaa/MessiScriptInterpreter/blob/main/words.py). Las palabras que no estén en ese archivo, son ignoradas.
+Ejecuta un archivo MessiScript utilizando:
 
-# MessiScriptInterpreter
-Intérprete de MessiScript escrito en Python.
-
-## ¿Cómo lo uso?
-Para usarlo es necesario tener instalado Python. Se instala muy facilmente desde su página oficial, y se puede instalar en Linux, Windows y MacOS. Luego, se pueden seguir los siguientes pasos:
-
-1. Descargar los archivos.py de este repositorio.
-2. En la carpeta en la que se guarde, abrís una terminal y corrés el intérprete usando Python, escribiendo:
-```
-python3 msinterpreter.py [dirección del archivo a correr]
+```bash
+python main.py archivo.messi
 ```
 
-*Ejemplo*: python3 msinterpreter.py hola_mundo.messi.
+Ejemplo:
 
-*NOTA: Puede ser que tengas que usar "python" en vez de "python3", dependiendo de como lo instales o de tu sistema.*
+```bash
+python main.py ejemplos/prueba_completa.messi
+```
 
-# Soporte para Visual Studio Code
-Le agradezco a [GiovanniSCESP](https://github.com/GiovanniSCESP) por tomarse el trabajo de hacer una extensión para Visual Studio Code llamada [MessiScript Syntax](https://marketplace.visualstudio.com/items?itemName=GiovanniSCESP.messiscript-syntax), que facilita mucho la programación en MessiScript. Agrega syntax highlighting y autocompletado de comandos, entre otras cosas. Pueden instalar la extensión directamente desde VSCode, o acceder al link anterior.
+---
 
-![Ejemplo de MessiScript Syntax](https://raw.githubusercontent.com/GiovanniSCESP/MessiScript-Syntax/main/img/autocompletado.gif)
-![Otro ejemplo de MessiScript Syntax](https://raw.githubusercontent.com/GiovanniSCESP/MessiScript-Syntax/main/img/intro.gif)
+# Sintaxis básica
+
+Todo programa MessiScript comienza con:
+
+```
+la agarra messi
+```
+
+y termina con:
+
+```
+¡gol!
+```
+
+Las instrucciones se ejecutan de manera secuencial.
+
+Ejemplo:
+
+```
+la agarra messi
+
+crea messi goles = 10
+
+juega messi goles
+
+¡gol!
+```
+
+Salida:
+
+```
+10
+```
+
+---
+
+# Variables
+
+Las variables se crean utilizando:
+
+```
+crea messi nombre = valor
+```
+
+Ejemplo:
+
+```
+crea messi goles = 10
+
+juega messi goles
+```
+
+Salida:
+
+```
+10
+```
+
+También se pueden copiar variables:
+
+```
+crea messi copia = goles
+```
+
+Esto crea una nueva variable con el mismo valor de otra existente.
+
+---
+
+# Tipos de valores
+
+MessiScript soporta:
+
+## Números enteros
+
+Ejemplo:
+
+```
+crea messi numero = 20
+```
+
+## Números decimales
+
+Ejemplo:
+
+```
+crea messi precio = 5.5
+```
+
+## Texto
+
+Ejemplo:
+
+```
+crea messi frase = "gol de messi"
+
+juega messi frase
+```
+
+Salida:
+
+```
+gol de messi
+```
+
+---
+
+# Operaciones matemáticas
+
+MessiScript cuenta con cuatro operaciones:
+
+## Suma
+
+Sintaxis:
+
+```
+suma messi variable valor
+```
+
+Ejemplo:
+
+```
+crea messi goles = 10
+
+suma messi goles 5
+
+juega messi goles
+```
+
+Salida:
+
+```
+15
+```
+
+---
+
+## Resta
+
+Sintaxis:
+
+```
+resta messi variable valor
+```
+
+Ejemplo:
+
+```
+resta messi goles 3
+```
+
+---
+
+## Multiplicación
+
+Sintaxis:
+
+```
+chuta messi variable valor
+```
+
+Ejemplo:
+
+```
+chuta messi goles 2
+```
+
+---
+
+## División
+
+Sintaxis:
+
+```
+pase messi variable valor
+```
+
+Ejemplo:
+
+```
+pase messi goles 4
+```
+
+---
+
+# Condicionales
+
+MessiScript permite ejecutar código dependiendo de una condición.
+
+Sintaxis:
+
+```
+si messi condición
+
+...
+
+fin si messi
+```
+
+Ejemplo:
+
+```
+si messi goles > 5
+
+juega messi goles
+
+fin si messi
+```
+
+Operadores disponibles:
+
+```
+>
+<
+==
+>=
+<=
+!=
+```
+
+---
+
+# Else If y Else
+
+MessiScript soporta alternativas utilizando:
+
+## Else if
+
+```
+pero si messi condición
+```
+
+## Else
+
+```
+pero messi
+```
+
+Ejemplo:
+
+```
+si messi goles > 100
+
+crea messi resultado = 1
+
+pero si messi goles > 10
+
+crea messi resultado = 2
+
+pero messi
+
+crea messi resultado = 3
+
+fin si messi
+```
+
+---
+
+# Ciclos
+
+MessiScript permite crear ciclos mientras una condición sea verdadera.
+
+Sintaxis:
+
+```
+mientras messi condición
+
+...
+
+fin mientras messi
+```
+
+Ejemplo:
+
+```
+crea messi contador = 0
+
+mientras messi contador < 5
+
+juega messi contador
+
+suma messi contador 1
+
+fin mientras messi
+```
+
+Salida:
+
+```
+0
+1
+2
+3
+4
+```
+
+---
+
+# Control de ciclos
+
+## Break
+
+Permite detener un ciclo.
+
+Sintaxis:
+
+```
+para messi
+```
+
+Ejemplo:
+
+```
+si messi contador == 5
+
+para messi
+
+fin si messi
+```
+
+---
+
+## Continue
+
+Permite saltar a la siguiente iteración.
+
+Sintaxis:
+
+```
+sigue messi
+```
+
+Ejemplo:
+
+```
+si messi numero == 3
+
+sigue messi
+
+fin si messi
+```
+
+---
+
+# Funciones
+
+MessiScript permite crear funciones.
+
+Crear función:
+
+```
+crea jugada messi nombre
+```
+
+Finalizar función:
+
+```
+termina jugada messi
+```
+
+Ejemplo:
+
+```
+crea jugada messi golazo
+
+suma messi goles 10
+
+juega messi goles
+
+termina jugada messi
+```
+
+Ejecutar una función:
+
+```
+ejecuta jugada messi golazo
+```
+
+---
+
+# Retornos
+
+Las funciones pueden devolver valores usando:
+
+```
+devuelve messi valor
+```
+
+El intérprete almacena el valor retornado.
+
+---
+
+# Entrada de usuario
+
+MessiScript permite recibir datos del usuario.
+
+Sintaxis:
+
+```
+pregunta messi variable
+```
+
+Ejemplo:
+
+```
+crea messi edad = 0
+
+pregunta messi edad
+
+juega messi edad
+```
+
+El usuario ingresa un número y este se guarda en la variable.
+
+---
+
+# Valores Messi
+
+MessiScript permite crear valores usando frases.
+
+Las palabras modifican el valor inicial.
+
+## Sustantivos
+
+Los sustantivos suman 1.
+
+Ejemplo:
+
+```
+gol
+```
+
+Resultado:
+
+```
++1
+```
+
+---
+
+## Adjetivos
+
+Los adjetivos multiplican el valor por 2.
+
+Ejemplo:
+
+```
+gran gol
+```
+
+Resultado:
+
+```
+(valor + 1) * 2
+```
+
+---
+
+## Fútbol
+
+La palabra:
+
+```
+fútbol
+```
+
+cambia el signo del valor.
+
+Ejemplo:
+
+```
+fútbol gol
+```
+
+Resultado:
+
+```
+-1
+```
+
+---
+
+# Arquitectura del proyecto
+
+La estructura del intérprete es:
+
+```
+MessiScriptInterpreter2.0
+
+│
+├── main.py
+│
+├── parser.py
+│
+├── interpreter.py
+│
+├── commands.py
+│
+├── words.py
+│
+├── models
+│   ├── instruction.py
+│   └── variable.py
+│
+└── ejemplos
+    └── prueba_completa.messi
+```
+
+---
+
+# Ejemplo completo
+
+```
+la agarra messi
+
+crea messi goles = 10
+
+suma messi goles 5
+
+si messi goles > 10
+
+juega messi goles
+
+pero messi
+
+juega messi goles
+
+fin si messi
+
+crea jugada messi golazo
+
+suma messi goles 10
+
+juega messi goles
+
+termina jugada messi
+
+ejecuta jugada messi golazo
+
+¡gol!
+```
+
+Salida:
+
+```
+15
+25
+```
+
+---
+
+# Créditos
+
+Proyecto basado en la idea original de MessiScript.
+
+Intérprete desarrollado en Python como proyecto de implementación de lenguajes.

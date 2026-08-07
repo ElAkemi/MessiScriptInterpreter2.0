@@ -1,5 +1,10 @@
 la agarra messi
 
+
+# =========================
+# VARIABLES
+# =========================
+
 crea messi goles = 10
 
 crea messi copia = goles
@@ -8,62 +13,233 @@ juega messi goles
 
 juega messi copia
 
+
+
+# =========================
+# OPERACIONES
+# =========================
+
 suma messi goles 5
 
 juega messi goles
+
 
 resta messi goles 3
 
 juega messi goles
 
+
 chuta messi goles 2
 
 juega messi goles
+
 
 pase messi goles 4
 
 juega messi goles
 
+
+
+
+
+# =========================
+# IF SIMPLE
+# =========================
+
 si messi goles > 5
 
-juega messi goles
+    juega messi goles
 
 fin si messi
+
+
+
+
+
+# =========================
+# IF / ELSE IF / ELSE
+# =========================
 
 si messi goles > 100
 
-crea messi resultado = 1
+    crea messi resultado = 1
+
 
 pero si messi goles > 10
 
-crea messi resultado = 2
+    crea messi resultado = 2
+
 
 pero messi
 
-crea messi resultado = 3
+    crea messi resultado = 3
+
 
 fin si messi
 
+
 juega messi resultado
+
+
+
+
+
+
+# =========================
+# WHILE
+# =========================
 
 crea messi contador = 0
 
-mientras messi contador < 5
 
-juega messi contador
+mientras messi contador < 10
 
-suma messi contador 1
+
+    juega messi contador
+
+
+    suma messi contador 1
+
 
 fin mientras messi
 
-crea messi final = contador
 
-juega messi final
+
+
+
+
+# =========================
+# BREAK
+# =========================
+
+crea messi vuelta = 0
+
+
+mientras messi vuelta < 10
+
+
+    suma messi vuelta 1
+
+
+    si messi vuelta == 5
+
+        para messi
+
+    fin si messi
+
+
+fin mientras messi
+
+
+juega messi vuelta
+
+
+
+
+
+
+
+# =========================
+# CONTINUE
+# =========================
+
+crea messi numero = 0
+
+
+mientras messi numero < 5
+
+
+    suma messi numero 1
+
+
+    si messi numero == 3
+
+        sigue messi
+
+    fin si messi
+
+
+    juega messi numero
+
+
+fin mientras messi
+
+
+
+
+
+
+# =========================
+# INPUT
+# =========================
 
 crea messi edad = 0
 
+
 pregunta messi edad
 
+
 juega messi edad
+
+
+
+
+
+
+# =========================
+# FUNCION SIMPLE
+# =========================
+
+crea jugada messi golazo
+
+
+suma messi goles 10
+
+
+juega messi goles
+
+
+termina jugada messi
+
+
+
+ejecuta jugada messi golazo
+
+
+
+
+
+
+
+# =========================
+# FUNCION CON RETURN
+# =========================
+
+crea jugada messi calcular
+
+
+pasa messi goles
+
+
+termina jugada messi
+
+
+
+ejecuta jugada messi calcular
+
+
+
+
+
+# =========================
+# STRINGS
+# =========================
+
+crea messi frase = "gol de messi"
+
+
+juega messi frase
+
+
 
 ¡gol!

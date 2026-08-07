@@ -8,13 +8,33 @@ class Interpreter:
 
         self.variables = {}
 
+        self.functions = {}
+
+        self.return_value = None
+
+        self.break_flag = False
+
+        self.continue_flag = False
 
 
 
 
-    # Obtener valor de número o variable
+
+    # ==================================
+    # Obtener valor
+    # ==================================
 
     def get_value(self, value):
+
+
+        if not isinstance(value, str):
+
+            return value
+
+
+
+
+        # Entero
 
         try:
 
@@ -26,85 +46,121 @@ class Interpreter:
 
 
 
+
+        # Decimal
+
+        try:
+
+            return float(value)
+
+        except:
+
+            pass
+
+
+
+
+
+        # Texto con comillas
+
+        if (
+            value.startswith('"')
+            and value.endswith('"')
+        ):
+
+            return value[1:-1]
+
+
+
+
+
+
+
+        # Variable existente
+
         if value in self.variables:
 
-            return self.variables[value].get_value()
 
-
-
-        print(
-            f"Error: la variable {value} no existe"
-        )
-
-        return 0
+            return (
+                self.variables[value]
+                .get_value()
+            )
 
 
 
 
 
 
+        # Si no existe como variable,
+        # se considera texto
+
+        return value
+
+
+
+
+
+
+
+    # ==================================
+    # Evaluar condición
+    # ==================================
 
     def evaluate_condition(self, condition):
 
-        variable = condition[0]
-        operator = condition[1]
 
-        value = self.get_value(
-            condition[2]
-        )
-
-
-
-        if variable not in self.variables:
-
-            print(
-                f"Error: la variable {variable} no existe"
-            )
+        if len(condition) < 3:
 
             return False
 
 
 
-        current_value = (
-            self.variables[variable].get_value()
+        left = self.get_value(
+            condition[0]
         )
+
+
+        operator = condition[1]
+
+
+        right = self.get_value(
+            condition[2]
+        )
+
+
 
 
 
         if operator == ">":
 
-            return current_value > value
+            return left > right
 
 
         elif operator == "<":
 
-            return current_value < value
+            return left < right
 
 
         elif operator == "==":
 
-            return current_value == value
+            return left == right
 
 
         elif operator == ">=":
 
-            return current_value >= value
+            return left >= right
 
 
         elif operator == "<=":
 
-            return current_value <= value
+            return left <= right
 
 
         elif operator == "!=":
 
-            return current_value != value
+            return left != right
 
 
-
-        print(
-            f"Operador desconocido: {operator}"
-        )
 
         return False
 
@@ -114,6 +170,10 @@ class Interpreter:
 
 
 
+    # ==================================
+    # Ejecutar instrucciones
+    # ==================================
+
     def execute(self, commands):
 
 
@@ -121,17 +181,79 @@ class Interpreter:
 
 
 
-            # ======================
-            # Crear variable
-            # ======================
 
-            if command.command == "CREATE":
+            # ==========================
+            # RETURN
+            # ==========================
+
+            if command.command == "RETURN":
+
+
+                self.return_value = self.get_value(
+                    command.args[0]
+                )
+
+
+                return
+
+
+
+
+
+
+
+
+            # ==========================
+            # BREAK
+            # ==========================
+
+            elif command.command == "BREAK":
+
+
+                self.break_flag = True
+
+
+                return
+
+
+
+
+
+
+
+
+            # ==========================
+            # CONTINUE
+            # ==========================
+
+            elif command.command == "CONTINUE":
+
+
+                self.continue_flag = True
+
+
+                return
+
+
+
+
+
+
+
+
+            # ==========================
+            # CREATE
+            # ==========================
+
+            elif command.command == "CREATE":
 
 
                 name = command.args[0]
 
-                value = command.args[1]
 
+                value = self.get_value(
+                    command.args[1]
+                )
 
 
                 self.variables[name] = Variable(
@@ -145,31 +267,32 @@ class Interpreter:
 
 
 
-            # ======================
-            # Copiar variable
-            # ======================
+
+
+            # ==========================
+            # COPY
+            # ==========================
 
             elif command.command == "CREATE_COPY":
 
 
-                new_name = command.args[0]
+                new = command.args[0]
 
-                old_name = command.args[1]
+                old = command.args[1]
 
 
 
-                if old_name in self.variables:
+                if old in self.variables:
 
 
                     value = (
-                        self.variables[old_name]
+                        self.variables[old]
                         .get_value()
                     )
 
 
-
-                    self.variables[new_name] = Variable(
-                        new_name,
+                    self.variables[new] = Variable(
+                        new,
                         value
                     )
 
@@ -178,7 +301,7 @@ class Interpreter:
 
 
                     print(
-                        f"Error: la variable {old_name} no existe"
+                        f"Error: {old} no existe"
                     )
 
 
@@ -188,16 +311,89 @@ class Interpreter:
 
 
 
-            # ======================
-            # Operaciones
-            # ======================
+
+            # ==========================
+            # FUNCTION
+            # ==========================
+
+            elif command.command == "FUNCTION":
+
+
+                name = command.args[0]
+
+
+                self.functions[name] = command.body
+
+
+
+
+
+
+
+
+
+            # ==========================
+            # CALL FUNCTION
+            # ==========================
+
+            elif command.command == "CALL":
+
+
+                name = command.args[0]
+
+
+
+                if name not in self.functions:
+
+
+                    print(
+                        f"Error: función {name} no existe"
+                    )
+
+                    continue
+
+
+
+
+
+                previous_return = self.return_value
+
+
+                self.return_value = None
+
+
+
+                self.execute(
+                    self.functions[name]
+                )
+
+
+
+                previous_return = self.return_value
+
+
+
+                self.return_value = previous_return
+
+
+
+
+
+
+
+            # ==========================
+            # OPERACIONES
+            # ==========================
 
             elif command.command in [
+
                 "ADD",
                 "SUBTRACT",
                 "MULTIPLY",
                 "DIVIDE"
+
             ]:
+
 
 
                 name = command.args[0]
@@ -213,7 +409,7 @@ class Interpreter:
 
 
                     print(
-                        f"Error: la variable {name} no existe"
+                        f"Error: {name} no existe"
                     )
 
                     continue
@@ -256,14 +452,11 @@ class Interpreter:
 
 
 
-            # ======================
-            # IF / ELSE IF / ELSE
-            # ======================
+            # ==========================
+            # IF
+            # ==========================
 
             elif command.command == "IF":
-
-
-                executed = False
 
 
 
@@ -277,25 +470,23 @@ class Interpreter:
                     )
 
 
-                    executed = True
+                else:
+
+
+                    executed = False
 
 
 
-
-
-                if not executed:
-
-
-                    for else_if in command.else_if:
+                    for item in command.else_if:
 
 
                         if self.evaluate_condition(
-                            else_if["condition"]
+                            item["condition"]
                         ):
 
 
                             self.execute(
-                                else_if["body"]
+                                item["body"]
                             )
 
 
@@ -307,14 +498,12 @@ class Interpreter:
 
 
 
+                    if not executed:
 
-                if not executed:
 
-
-                    self.execute(
-                        command.else_body
-                    )
-
+                        self.execute(
+                            command.else_body
+                        )
 
 
 
@@ -323,16 +512,24 @@ class Interpreter:
 
 
 
-            # ======================
+
+            # ==========================
             # WHILE
-            # ======================
+            # ==========================
 
             elif command.command == "WHILE":
+
 
 
                 while self.evaluate_condition(
                     command.args
                 ):
+
+
+                    self.break_flag = False
+
+                    self.continue_flag = False
+
 
 
                     self.execute(
@@ -341,37 +538,41 @@ class Interpreter:
 
 
 
+                    if self.break_flag:
+
+
+                        self.break_flag = False
+
+                        break
+
+
+
+
+                    if self.continue_flag:
+
+
+                        self.continue_flag = False
+
+                        continue
 
 
 
 
 
 
-            # ======================
+
+            # ==========================
             # PRINT
-            # ======================
+            # ==========================
 
             elif command.command == "PRINT":
 
 
-                name = command.args[0]
-
-
-
-                if name in self.variables:
-
-
-                    print(
-                        self.variables[name].get_value()
+                print(
+                    self.get_value(
+                        command.args[0]
                     )
-
-
-                else:
-
-
-                    print(
-                        f"Error: la variable {name} no existe"
-                    )
+                )
 
 
 
@@ -381,9 +582,9 @@ class Interpreter:
 
 
 
-            # ======================
+            # ==========================
             # INPUT
-            # ======================
+            # ==========================
 
             elif command.command == "INPUT":
 
@@ -403,11 +604,14 @@ class Interpreter:
                 except:
 
 
-                    print(
-                        "Error: se esperaba un número"
-                    )
+                    try:
 
-                    continue
+                        value = float(value)
+
+
+                    except:
+
+                        pass
 
 
 
